@@ -1,0 +1,23 @@
+# Backend Requirements
+asgiref==3.8.1
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+bcrypt==4.2.0
+python-multipart==0.0.9
+pydantic==2.7.0
+pydantic-settings==2.2.0
+python-dotenv==1.0.0
+
+# Optional ML dependencies (keep if needed, remove if not)
+numpy==2.2.4
+scikit-learn==1.6.1
+opencv-python==4.11.0.86
+matplotlib==3.10.1
+pillow==11.1.0
+
+# Production
+gunicorn==23.0.0
+whitenoise==6.9.0

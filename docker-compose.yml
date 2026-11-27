@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: checking-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./db.sqlite3
+      - SECRET_KEY=sri-siddhi-vinayak-services-super-secret-key
+      - ENVIRONMENT=production
+      - PORT=8000
+    volumes:
+      - ./backend:/app/backend
+      - ./static:/app/static
+    command: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+    networks:
+      - checking-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: checking-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - checking-network
+
+networks:
+  checking-network:
+    driver: bridge
