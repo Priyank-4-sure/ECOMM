@@ -1,14 +1,19 @@
+# backend/Dockerfile
 FROM python:3.11-slim
+
+# Install system dependencies + Rust toolchain
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl gcc libpq-dev ca-certificates && \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && \
+    . "$HOME/.cargo/env" && \
+    rustup default stable && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+ENV PATH="/root/.cargo/bin:${PATH}"
 
 WORKDIR /app
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    gcc \
-    postgresql-client \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy requirements
+# Copy requirements first (better caching)
 COPY backend/requirements.txt .
 
 # Install Python dependencies
@@ -22,8 +27,7 @@ COPY static ./static
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
 USER appuser
 
-# Expose port
 EXPOSE 8000
 
 # Run the application
-CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
