@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import Layout from '@components/Layout'
-import { productService } from '@services/products'
+import { productService, cartService } from '@services/products'
 import { useCart } from '@hooks/useCart'
 import type { Product } from '../types/index'
 import { ShoppingCart, Heart, Heart as HeartFilled, Trash2, ArrowLeft, AlertCircle } from 'lucide-react'
 
 export default function Wishlist() {
-  const navigate = useNavigate()
   const { addItem } = useCart()
   const [wishlist, setWishlist] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -53,7 +52,7 @@ export default function Wishlist() {
   const handleAddToCart = async (product: Product) => {
     try {
       addItem(product, 1)
-      await productService.addToCart(product.id)
+      await cartService.addToCart(product.id)
       const event = new CustomEvent('toast', {
         detail: { message: `${product.name} added to cart!`, type: 'success' },
       })

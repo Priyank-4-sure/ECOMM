@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@hooks/useAuth'
 import { useCart } from '@hooks/useCart'
-import { ShoppingCart, LogOut, Menu, X, Heart, Package, Grid } from 'lucide-react'
+import { ShoppingCart, LogOut, Menu, X, Heart, Package } from 'lucide-react'
 import { useState } from 'react'
 
 export default function Header() {

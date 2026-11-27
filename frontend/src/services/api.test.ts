@@ -28,9 +28,9 @@ describe('api service configuration', () => {
     vi.resetModules()
 
     const { default: api } = await import('./api')
+    console.log('API instance created:', !!api)
 
     const config = { headers: {} } as InternalAxiosRequestConfig
-    const handlers = api.interceptors.request.handlers
     // Test the interceptor logic directly
     const token = localStorage.getItem('access_token')
     if (token) {
@@ -46,6 +46,7 @@ describe('api service configuration', () => {
     vi.resetModules()
 
     const { default: api } = await import('./api')
+    console.log('API instance created for empty token test:', !!api)
 
     const config = { headers: {} } as InternalAxiosRequestConfig
     // Test the interceptor logic directly

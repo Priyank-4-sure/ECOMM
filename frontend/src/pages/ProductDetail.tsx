@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import Layout from '@components/Layout'
-import { productService } from '@services/products'
+import { productService, cartService } from '@services/products'
 import { useCart } from '@hooks/useCart'
 import type { Product } from '../types/index'
-import { ShoppingCart, Star, Truck, Shield, RotateCcw, ArrowLeft, Heart, Share2, ChevronRight, Heart as HeartFilled } from 'lucide-react'
+import { ShoppingCart, Star, Truck, Shield, RotateCcw, ArrowLeft, Heart, Share2, Heart as HeartFilled } from 'lucide-react'
 
 // Mock specifications based on product names
 const productSpecs: Record<string, { label: string; value: string }[]> = {
@@ -124,11 +124,11 @@ function getRatingCount(reviews: typeof mockReviews[string]): number {
   return reviews?.length || 0
 }
 
-function RatingStars({ rating, size = 20, showValue = false }: { rating: number; size?: number; showValue?: boolean }) {
+function RatingStars({ rating, size = 20, showValue = false, className = '' }: { rating: number; size?: number; showValue?: boolean; className?: string }) {
   const fullStars = Math.floor(rating)
   const hasHalfStar = rating % 1 >= 0.5
   return (
-    <div className="flex items-center gap-1">
+    <div className={`flex items-center gap-1 ${className}`}>
       {[...Array(5)].map((_, i) => (
         <Star
           key={i}
@@ -211,7 +211,7 @@ export default function ProductDetail() {
   const handleAddToCart = async () => {
     try {
       addItem(product, quantity)
-      await productService.addToCart(product.id)
+      await cartService.addToCart(product.id)
       const event = new CustomEvent('toast', {
         detail: { message: `${product.name} added to cart!`, type: 'success' },
       })
