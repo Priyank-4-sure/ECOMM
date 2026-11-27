@@ -14,7 +14,7 @@ Base.metadata.create_all(bind=engine)
 
 # Create FastAPI app
 app = FastAPI(
-    title="Sri Siddhi Vinayak Services Portal",
+    title="ECOMM API",
     description="E-commerce platform API",
     version="1.0.0",
 )
@@ -138,7 +138,7 @@ if os.path.exists(dist_path):
 async def root():
     """Root endpoint"""
     return {
-        "message": "Sri Siddhi Vinayak Services Portal API",
+        "message": "ECOMM API",
         "version": "1.0.0",
         "docs": "/docs"
     }

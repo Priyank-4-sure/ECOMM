@@ -1,7 +1,7 @@
 {
-  "name": "sri-siddhi-frontend",
+  "name": "ecomm",
   "version": "1.0.0",
-  "description": "Sri Siddhi Vinayak Services Portal - React + TypeScript Frontend",
+  "description": "ECOMM - Production-ready e-commerce platform",
   "private": true,
   "type": "module",
   "scripts": {

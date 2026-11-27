@@ -1,4 +1,4 @@
-# Sri Siddhi Vinayak Services Portal
+# ECOMM - E-commerce Portal
 
 A production-ready full-stack e-commerce application built with React + TypeScript (frontend) and FastAPI (backend).
 
