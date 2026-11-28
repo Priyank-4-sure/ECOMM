@@ -51,8 +51,16 @@ def get_current_admin_user(request: Request, db: Session = Depends(get_db)):
 
 
 def get_current_user_optional(request: Request, db: Session = Depends(get_db)):
-    """Dependency to fetch logged-in user from cookie (optional)"""
+    """Dependency to fetch logged-in user from cookie or Authorization header (optional)"""
+    # Try cookie first
     token = request.cookies.get("access_token")
+
+    # Fallback to Authorization header
+    if not token:
+        auth_header = request.headers.get("Authorization")
+        if auth_header and auth_header.startswith("Bearer "):
+            token = auth_header[7:]
+
     if not token:
         return None
     try:

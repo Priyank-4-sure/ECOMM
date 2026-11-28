@@ -40,7 +40,13 @@ def signup(
     db.refresh(new_user)
 
     token = create_access_token(data={"sub": phone})
-    response.set_cookie(key="access_token", value=token, httponly=True, samesite="lax")
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        samesite="none",
+        secure=True
+    )
     return {"message": "User created successfully", "access_token": token}
 
 
@@ -57,14 +63,20 @@ def login(
         raise HTTPException(status_code=401, detail="Invalid phone number or password")
 
     token = create_access_token(data={"sub": phone})
-    response.set_cookie(key="access_token", value=token, httponly=True, samesite="lax")
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        samesite="none",
+        secure=True
+    )
     return {"message": "Login successful", "access_token": token}
 
 
 @router.get("/logout")
 def logout(response: Response):
     """Logout user"""
-    response.delete_cookie("access_token")
+    response.delete_cookie("access_token", samesite="none", secure=True)
     return {"message": "Logout successful"}
 
 
