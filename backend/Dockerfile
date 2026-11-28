@@ -1,4 +1,5 @@
 # backend/Dockerfile
+# Build context: backend/
 FROM python:3.11-slim
 
 # Install system dependencies + Rust toolchain
@@ -14,16 +15,13 @@ ENV PATH="/root/.cargo/bin:${PATH}"
 WORKDIR /app
 
 # Copy requirements first (better caching)
-COPY backend/requirements.txt .
+COPY requirements.txt .
 
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend code
-COPY backend ./backend
-
-# Copy static files if they exist (using separate RUN for optional copy)
-COPY static ./static
+# Copy all backend code
+COPY . .
 
 # Create non-root user
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
@@ -32,4 +30,4 @@ USER appuser
 EXPOSE 8000
 
 # Run the application
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
