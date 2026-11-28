@@ -20,7 +20,18 @@ body {
   }
 }
 
-/* Scrollbar styling */
+/* Hide scrollbars on image containers to prevent unwanted scrollbars on hover scale */
+.image-container-no-scroll,
+.image-container-no-scroll * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.image-container-no-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbar styling for actual scrollable content */
 ::-webkit-scrollbar {
   @apply w-2 h-2;
 }

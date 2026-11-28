@@ -1,12 +1,13 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import { authService } from '@services/auth'
-import type { AuthState } from '../types/index'
+import type { AuthState, User } from '../types/index'
 
 interface AuthContextType extends AuthState {
   login: (phone: string, password: string) => Promise<void>
   signup: (phone: string, fullName: string, password: string, confirmPassword: string) => Promise<void>
   logout: () => Promise<void>
   isInitializing: boolean
+  user: User | null
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)

@@ -45,56 +45,56 @@ def seed_products():
                     "name": "Oppo F25 Pro 5G",
                     "price": 23999.0,
                     "description": "64MP Triple Camera, 67W SuperVOOC charging, sleek design, and vibrant AMOLED display.",
-                    "image": "http://localhost:8000/static/media/products/oppo.png",
+                    "image": "/products/oppo.png",
                     "prod_id": "OPPO-F25"
                 },
                 {
                     "name": "Realme 12 Pro+ 5G",
                     "price": 29999.0,
                     "description": "Periscope Portrait Camera, Snapdragon 7s Gen 2, luxury watch design.",
-                    "image": "http://localhost:8000/static/media/products/realme.png",
+                    "image": "/products/realme.png",
                     "prod_id": "REALME-12"
                 },
                 {
                     "name": "OnePlus Nord CE 4 Lite",
                     "price": 19999.0,
                     "description": "50MP Sony LYT-600 Camera, 80W SUPERVOOC charge, 5110mAh Battery.",
-                    "image": "http://localhost:8000/static/media/products/oneplus.png",
+                    "image": "/products/oneplus.png",
                     "prod_id": "ONEPLUS-CE4"
                 },
                 {
                     "name": "Nothing Phone (2a)",
                     "price": 23999.0,
                     "description": "Unique Glyph Interface, Dimensity 7200 Pro, dual 50MP rear cameras, clean Nothing OS.",
-                    "image": "http://localhost:8000/static/media/products/nothing.png",
+                    "image": "/products/nothing.png",
                     "prod_id": "NOTHING-2A"
                 },
                 {
                     "name": "Redmi 13C 5G",
                     "price": 10499.0,
                     "description": "MediaTek Dimensity 6100+, 90Hz Display, 50MP AI Dual Camera.",
-                    "image": "http://localhost:8000/static/media/products/redmi.png",
+                    "image": "/products/redmi.png",
                     "prod_id": "REDMI-13"
                 },
                 {
                     "name": "Vivo T3 5G",
                     "price": 19999.0,
                     "description": "Sony IMX882 OIS Camera, Dimensity 7200, 44W FlashCharge.",
-                    "image": "http://localhost:8000/static/media/products/vivo.png",
+                    "image": "/products/vivo.png",
                     "prod_id": "VIVO-T3"
                 },
                 {
                     "name": "Premium USB-C Fast Charger",
                     "price": 999.0,
                     "description": "25W PD Fast Charging adapter with C-to-C cable for high-speed charging.",
-                    "image": "http://localhost:8000/static/media/products/logo.png",
+                    "image": "/products/logo.png",
                     "prod_id": "ACC-CHARGER"
                 },
                 {
                     "name": "Wireless Noise Cancelling Neckband",
                     "price": 1499.0,
                     "description": "High fidelity audio neckband with 24 hours battery life and active noise cancellation.",
-                    "image": "http://localhost:8000/static/media/products/logo.png",
+                    "image": "/products/logo.png",
                     "prod_id": "ACC-NECKBAND"
                 }
             ]

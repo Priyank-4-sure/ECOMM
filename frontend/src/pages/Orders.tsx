@@ -126,10 +126,10 @@ export default function Orders() {
                 key={order.id}
                 className="bg-white dark:bg-gray-900 rounded-lg shadow-md overflow-hidden border border-gray-200 dark:border-gray-700"
               >
-                {/* Order Header */}
+                {/* Order Header - Mobile Friendly */}
                 <div className="p-4 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <span className="text-sm text-gray-500 dark:text-gray-400">Order #</span>
                       <span className="font-mono font-semibold text-lg text-gray-900 dark:text-white">
                         {order.id.toString().padStart(6, '0')}
@@ -141,8 +141,11 @@ export default function Orders() {
                         {statusLabel}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                      <span>{formatDate(order.order_date)}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-gray-500 dark:text-gray-400 w-full sm:w-auto">
+                      <span className="flex items-center gap-1">
+                        <Clock size={12} className="text-gray-400" />
+                        {formatDate(order.order_date)}
+                      </span>
                       <span className="font-semibold text-gray-900 dark:text-white">
                         ₹{order.total_price.toLocaleString()}
                       </span>
@@ -171,20 +174,20 @@ export default function Orders() {
                       {order.items.map(item => (
                         <div
                           key={item.id}
-                          className="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg"
+                          className="flex flex-col sm:flex-row items-center sm:items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg image-container-no-scroll"
                         >
-                          <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
+                          <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex-shrink-0 image-container-no-scroll">
                             <img
                               src={item.product?.image || '/products/logo.png'}
                               alt={item.product?.name || 'Product'}
-                              className="w-full h-full object-contain p-2 bg-white dark:bg-gray-900"
-                              style={{ maxWidth: '100%', maxHeight: '100%' }}
+                              className="w-full h-full object-cover bg-white dark:bg-gray-900"
+                              style={{ overflow: 'hidden' }}
                               onError={(e) => {
                                 (e.target as HTMLImageElement).src = '/products/logo.png'
                               }}
                             />
                           </div>
-                          <div className="flex-1 min-w-0">
+                          <div className="flex-1 min-w-0 w-full sm:w-auto">
                             <h4 className="font-medium text-gray-900 dark:text-white truncate">
                               {item.product?.name || 'Unknown Product'}
                             </h4>
@@ -192,7 +195,7 @@ export default function Orders() {
                               Qty: {item.quantity} × ₹{item.price.toLocaleString()}
                             </p>
                           </div>
-                          <span className="font-semibold text-gray-900 dark:text-white">
+                          <span className="font-semibold text-gray-900 dark:text-white whitespace-nowrap">
                             ₹{(item.price * item.quantity).toLocaleString()}
                           </span>
                         </div>

@@ -16,6 +16,7 @@ class User(Base):
 
     cart_items = relationship("CartItem", back_populates="user", cascade="all, delete-orphan")
     orders = relationship("Order", back_populates="user", cascade="all, delete-orphan")
+    created_products = relationship("Product", back_populates="creator", cascade="all, delete-orphan")
 
 
 class Product(Base):
@@ -28,9 +29,12 @@ class Product(Base):
     image = Column(String)
     prod_id = Column(String, unique=True, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_by = Column(String, ForeignKey("users.phone"), nullable=True)
 
     cart_items = relationship("CartItem", back_populates="product", cascade="all, delete-orphan")
     order_items = relationship("OrderItem", back_populates="product")
+    creator = relationship("User", back_populates="created_products")
 
 
 class CartItem(Base):

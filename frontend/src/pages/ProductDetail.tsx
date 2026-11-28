@@ -251,11 +251,12 @@ export default function ProductDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
         {/* Product Image Gallery */}
         <div className="space-y-4">
-          <div className="bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden aspect-[4/3] sm:aspect-square relative">
+          <div className="bg-gray-100 dark:bg-gray-800 rounded-xl overflow-hidden aspect-[4/3] sm:aspect-square relative image-container-no-scroll">
             <img
               src={product.image}
               alt={product.name}
               className="w-full h-full object-cover bg-white dark:bg-gray-900"
+              style={{ overflow: 'hidden' }}
               onError={(e) => {
                 (e.target as HTMLImageElement).src = '/products/logo.png'
               }}

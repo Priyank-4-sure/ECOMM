@@ -26,21 +26,21 @@ export default function Cart() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
             {Array.from(items.values()).map(({ product, quantity }) => (
               <div
                 key={product.id}
-                className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-4 flex gap-4"
+                className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-4 flex flex-col md:flex-row gap-4 image-container-no-scroll"
               >
-                <div className="relative w-24 h-24 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
-                  <Link to={`/products/${product.id}`} className="block w-full h-full">
+                <div className="relative w-20 h-20 md:w-24 md:h-24 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex-shrink-0 image-container-no-scroll">
+                  <Link to={`/products/${product.id}`} className="block w-full h-full overflow-hidden">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-contain p-2 bg-white dark:bg-gray-900"
-                      style={{ maxWidth: '100%', maxHeight: '100%' }}
+                      className="w-full h-full object-cover bg-white dark:bg-gray-900"
+                      style={{ overflow: 'hidden' }}
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = '/products/logo.png'
                       }}
@@ -58,10 +58,10 @@ export default function Cart() {
                 </div>
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-semibold text-lg">{product.name}</h3>
-                    <p className="text-primary-600 font-semibold">₹{product.price.toLocaleString()}</p>
+                    <h3 className="font-semibold text-base md:text-lg">{product.name}</h3>
+                    <p className="text-primary-600 font-semibold text-sm md:text-base">₹{product.price.toLocaleString()}</p>
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => updateQuantity(product.id, quantity - 1)}
@@ -85,7 +85,12 @@ export default function Cart() {
                     </button>
                   </div>
                 </div>
-                <div className="text-right flex flex-col justify-between">
+                <div className="text-right md:hidden mt-2">
+                  <span className="text-lg font-bold">
+                    ₹{(product.price * quantity).toLocaleString()}
+                  </span>
+                </div>
+                <div className="hidden md:block text-right md:flex md:flex-col md:justify-between md:w-24 md:ml-4">
                   <span className="text-lg font-bold">
                     ₹{(product.price * quantity).toLocaleString()}
                   </span>

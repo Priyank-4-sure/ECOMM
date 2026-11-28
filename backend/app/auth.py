@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from fastapi import Request, Depends
+from fastapi import Request, Depends, HTTPException
 from sqlalchemy.orm import Session
 from .database import get_db
 from . import models
@@ -42,6 +42,14 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
     return encoded_jwt
 
 
+def get_current_admin_user(request: Request, db: Session = Depends(get_db)):
+    """Dependency to fetch logged-in admin user from cookie (required)"""
+    user = get_current_user(request, db)
+    if not user.is_admin:
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return user
+
+
 def get_current_user_optional(request: Request, db: Session = Depends(get_db)):
     """Dependency to fetch logged-in user from cookie (optional)"""
     token = request.cookies.get("access_token")
@@ -65,5 +73,5 @@ def get_current_user(request: Request, db: Session = Depends(get_db)):
     """Dependency to fetch logged-in user from cookie (required)"""
     user = get_current_user_optional(request, db)
     if not user:
-        raise Exception("Not authenticated")
+        raise HTTPException(status_code=401, detail="Not authenticated")
     return user

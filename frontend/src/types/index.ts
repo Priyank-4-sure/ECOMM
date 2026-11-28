@@ -1,6 +1,7 @@
 export interface User {
   phone: string
   full_name: string
+  is_admin?: boolean
   created_at?: string
 }
 
