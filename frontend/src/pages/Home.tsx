@@ -64,11 +64,12 @@ export default function Home() {
               to={`/products/${product.id}`}
               className="block bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-lg transition-shadow overflow-hidden flex flex-col"
             >
-              <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 relative overflow-hidden">
+              <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 relative overflow-hidden image-container-no-scroll">
                 <img
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover bg-white dark:bg-gray-900 transition-transform duration-300 hover:scale-105"
+                  style={{ overflow: 'hidden' }}
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/products/logo.png'
                   }}

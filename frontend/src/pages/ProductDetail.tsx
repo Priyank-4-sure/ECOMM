@@ -158,6 +158,15 @@ export default function ProductDetail() {
   const [activeTab, setActiveTab] = useState<'overview' | 'specs' | 'reviews'>('overview')
   const [isWishlisted, setIsWishlisted] = useState(false)
 
+  // Initialize wishlist from localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem('wishlist')
+    if (stored && product) {
+      const wishlist = JSON.parse(stored)
+      setIsWishlisted(wishlist.includes(product.id))
+    }
+  }, [product])
+
   useEffect(() => {
     if (!id) {
       navigate('/products')
@@ -226,7 +235,24 @@ export default function ProductDetail() {
   }
 
   const handleToggleWishlist = () => {
-    setIsWishlisted(prev => !prev)
+    setIsWishlisted(prev => {
+      const newValue = !prev
+      // Persist to localStorage
+      const stored = localStorage.getItem('wishlist')
+      const wishlist: number[] = stored ? JSON.parse(stored) : []
+      if (newValue) {
+        if (!wishlist.includes(product.id)) {
+          wishlist.push(product.id)
+        }
+      } else {
+        const index = wishlist.indexOf(product.id)
+        if (index > -1) {
+          wishlist.splice(index, 1)
+        }
+      }
+      localStorage.setItem('wishlist', JSON.stringify(wishlist))
+      return newValue
+    })
     const event = new CustomEvent('toast', {
       detail: {
         message: isWishlisted ? 'Removed from wishlist' : 'Added to wishlist',

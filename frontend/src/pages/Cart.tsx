@@ -34,12 +34,12 @@ export default function Cart() {
                 key={product.id}
                 className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-4 flex flex-col md:flex-row gap-4 image-container-no-scroll"
               >
-                <div className="relative w-20 h-20 md:w-24 md:h-24 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex-shrink-0 image-container-no-scroll">
+                <div className="relative w-20 h-20 md:w-24 md:h-24 bg-gray-100 dark:bg-gray-800 overflow-hidden flex-shrink-0 image-container-no-scroll">
                   <Link to={`/products/${product.id}`} className="block w-full h-full overflow-hidden">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover bg-white dark:bg-gray-900"
+                      className="w-full h-full object-cover bg-white dark:bg-gray-900 transition-transform duration-300 hover:scale-105"
                       style={{ overflow: 'hidden' }}
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = '/products/logo.png'

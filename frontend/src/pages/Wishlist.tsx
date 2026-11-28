@@ -128,13 +128,13 @@ export default function Wishlist() {
               key={product.id}
               className="bg-white dark:bg-gray-900 rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden flex flex-col border border-gray-100 dark:border-gray-800"
             >
-              <div className="relative">
+              <div className="relative image-container-no-scroll">
                 <Link to={`/products/${product.id}`} className="block">
                   <img
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-48 object-contain p-4 bg-gray-50 dark:bg-gray-800"
-                    style={{ maxWidth: '100%', maxHeight: '100%' }}
+                    className="w-full h-48 object-cover bg-white dark:bg-gray-900 transition-transform duration-300 hover:scale-105"
+                    style={{ overflow: 'hidden' }}
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/products/logo.png'
                     }}
