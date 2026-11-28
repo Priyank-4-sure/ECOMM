@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '@components/Layout'
-import { ArrowRight, Star, Eye } from 'lucide-react'
+import { ArrowRight, ShoppingCart } from 'lucide-react'
 
 export default function Home() {
   const [featured, setFeatured] = useState<any[]>([])
@@ -14,21 +14,21 @@ export default function Home() {
         name: 'Oppo F25 Pro 5G',
         price: 23999,
         image: '/products/oppo.png',
-        rating: 4.5,
+        description: '64MP Triple Camera, 67W SuperVOOC charging, sleek design, and vibrant AMOLED display.',
       },
       {
         id: 2,
         name: 'Realme 12 Pro+ 5G',
         price: 29999,
         image: '/products/realme.png',
-        rating: 4.7,
+        description: 'Periscope Portrait Camera, Snapdragon 7s Gen 2, luxury watch design.',
       },
       {
         id: 3,
         name: 'OnePlus Nord CE 4 Lite',
         price: 19999,
         image: '/products/oneplus.png',
-        rating: 4.3,
+        description: '50MP Sony LYT-600 Camera, 80W SUPERVOOC charge, 5110mAh Battery.',
       },
     ])
   }, [])
@@ -59,54 +59,37 @@ export default function Home() {
         <h2 className="text-3xl font-bold mb-8">Featured Products</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map(product => (
-            <div key={product.id} className="bg-white dark:bg-gray-900 rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100 dark:border-gray-800">
-              <div className="relative">
-                <Link to={`/products/${product.id}`} className="block">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-48 object-contain p-4 bg-gray-50 dark:bg-gray-800"
-                    style={{ maxWidth: '100%', maxHeight: '100%' }}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/products/logo.png'
-                    }}
-                  />
-                </Link>
-                <div className="absolute top-2 right-2">
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="p-1.5 bg-white/90 dark:bg-gray-900/90 rounded-full hover:bg-white dark:hover:bg-gray-800 transition-colors shadow-md"
-                    aria-label="View details"
-                  >
-                    <Eye size={16} className="text-gray-700 dark:text-gray-300" />
-                  </Link>
-                </div>
+            <Link
+              key={product.id}
+              to={`/products/${product.id}`}
+              className="block bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-lg transition-shadow overflow-hidden flex flex-col"
+            >
+              <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 relative overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover bg-white dark:bg-gray-900 transition-transform duration-300 hover:scale-105"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = '/products/logo.png'
+                  }}
+                />
               </div>
-              <div className="p-4">
-                <Link to={`/products/${product.id}`}>
-                  <h3 className="font-semibold text-lg mb-2 line-clamp-2 hover:text-primary-600 transition-colors">{product.name}</h3>
-                </Link>
-                <div className="flex items-center gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className={i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}
-                    />
-                  ))}
-                  <span className="text-sm text-gray-600 dark:text-gray-400">({product.rating})</span>
-                </div>
+              <div className="p-4 flex-1 flex flex-col">
+                <h3 className="font-semibold text-lg mb-2 line-clamp-2 hover:text-primary-600 transition-colors">{product.name}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+                  {product.description}
+                </p>
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary-600">₹{product.price}</span>
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors text-sm font-medium"
+                  <span className="text-2xl font-bold text-primary-600">₹{product.price.toLocaleString()}</span>
+                  <button
+                    className="p-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+                    title="Add to cart"
                   >
-                    View Details
-                  </Link>
+                    <ShoppingCart size={20} />
+                  </button>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
