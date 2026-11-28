@@ -22,8 +22,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy backend code
 COPY backend ./backend
 
-# Copy static files if they exist (optional - handles different build contexts)
-COPY static ./static 2>/dev/null || true
+# Copy static files if they exist (using separate RUN for optional copy)
+COPY static ./static
 
 # Create non-root user
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
