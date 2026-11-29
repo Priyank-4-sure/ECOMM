@@ -39,9 +39,9 @@ export default function Checkout() {
 
       const response = await cartService.checkout(formData.address, formData.phone)
 
-      if (response.data?.order_id) {
+      if (response?.order_id) {
         clearCart()
-        navigate(`/order-success?order_id=${response.data.order_id}`)
+        navigate(`/order-success?order_id=${response.order_id}`)
       } else {
         setError('Failed to create order. Please try again.')
       }
